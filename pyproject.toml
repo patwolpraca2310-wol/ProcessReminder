@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+# B110 (try/except/pass): best-effort calls into Windows/Tk where failure must not stop the app.
+# B404 (import subprocess): every call site is still checked individually.
+skips = ["B110", "B404"]
